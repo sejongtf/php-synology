@@ -38,7 +38,7 @@ class GeneratedApiTest extends TestCase
      * 반대면 인증이 필요한 API 가 조용히 401 계열로 실패한다.
      *
      * 클래스별로 못 박는 대신 **덤프와 대조**한다. 덤프 자체가 스냅샷이라 버전 범위는
-     * 믿지 않지만(CLAUDE.md), `authLevel` 은 API 의 성격이라 버전에 따라 흔들리지 않는다.
+     * 믿지 않지만(CONTRIBUTING.md), `authLevel` 은 API 의 성격이라 버전에 따라 흔들리지 않는다.
      */
     public function test_the_auth_constant_matches_the_registry(): void
     {

@@ -368,37 +368,14 @@ api=SYNO.Contacts.Contact&version=2&method=list&addressbook_id=3&_sid=…
   방금 만료된 sid 를 넘깁니다 — 저장소를 공유할 때 다른 프로세스가 이미 갈아끼운 세션인지
   구분하라고 있는 값입니다.
 
-## 테스트
-
-저장소를 클론해서 돌립니다. 테스트 스위트는 코드젠·레지스트리 덤프와 마찬가지로 설치되는
-패키지에 들어 있지 않습니다.
-
-```bash
-composer install
-composer test
-```
-
-기본 테스트 스위트는 네트워크를 타지 않습니다. 실기기를 상대로 도는 통합 테스트는
-`phpunit.xml.dist` 를 `phpunit.xml` 로 복사해 `SYNOLOGY_*` 값을 채워야 돌아갑니다
-(`phpunit.xml` 은 gitignore 대상이라 자격증명이 밖으로 나가지 않습니다).
-
-```bash
-composer test:integration
-```
-
-통합 테스트는 전부 읽기 전용입니다.
-
-CI 는 PHP 8.2·8.3·8.4 에서 단위 테스트를 돌리고, 최저 의존성으로도 한 번 더 돌립니다
-(`composer.lock` 은 커밋하지 않으므로 매번 새로 풉니다). 그 밖에 `composer validate --strict`,
-문법 검사, 코드젠 멱등성을 확인합니다.
-
 ## 그 밖에
 
 [CHANGELOG.md](CHANGELOG.md) 에 릴리스마다 무엇이 바뀌었고 그게 소비자에게 어떤 뜻인지
 적혀 있습니다(영어). `0.x` 에서는 **minor 가 깨지는 자리**이고 — Composer 의 `^0.2` 가 쓰는
 축이 그것입니다 — 패치는 그대로 올려도 됩니다.
 
-코드를 고칠 거라면 [CLAUDE.md](CLAUDE.md) 에 구조와 설계 의도가 정리돼 있습니다.
+코드를 고칠 거라면 [CONTRIBUTING.md](CONTRIBUTING.md)(영어)에 테스트 실행 방법, 구조와 설계 의도가
+정리돼 있습니다.
 
 ## 라이선스
 

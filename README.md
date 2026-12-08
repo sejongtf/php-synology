@@ -378,38 +378,14 @@ constraints; the last two are the division of labour with this package.
   `onSessionExpired()` callback was set — which it hands the sid that just expired, so a
   shared store can tell a stale session from one another process already replaced.
 
-## Tests
-
-From a clone — the test suite, like the codegen and the registry dumps, is not shipped with the
-installed package.
-
-```bash
-composer install
-composer test
-```
-
-The default suite never touches the network. The integration tests run against real hardware
-and require copying `phpunit.xml.dist` to `phpunit.xml` and filling in the `SYNOLOGY_*` values
-(`phpunit.xml` is gitignored, so credentials stay local).
-
-```bash
-composer test:integration
-```
-
-Every integration test is read-only.
-
-CI runs the unit tests on PHP 8.2/8.3/8.4 and once more against the lowest dependencies
-(`composer.lock` is not committed, so every job resolves fresh). It also checks
-`composer validate --strict`, PHP syntax, and codegen idempotency.
-
 ## Anything else
 
 [CHANGELOG.md](CHANGELOG.md) records what changed in each release and what it means for a
 consumer. In `0.x` **the minor is the breaking bump** — the axis Composer's `^0.2` already
 uses — so a patch is safe to take.
 
-If you are going to change the code, [CLAUDE.md](CLAUDE.md) lays out the structure and the
-design intent behind it.
+If you are going to change the code, [CONTRIBUTING.md](CONTRIBUTING.md) covers running the tests,
+the structure, and the design intent behind it.
 
 ## License
 
