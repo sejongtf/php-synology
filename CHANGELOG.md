@@ -7,6 +7,8 @@ backward-compatible additions — the same axis Composer's `^0.2` constraint use
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-12-18
+
 ### Changed
 
 - **Breaking:** every Calendar API (`$syno->calendar->…`) now sends string parameters
@@ -15,7 +17,6 @@ backward-compatible additions — the same axis Composer's `^0.2` constraint use
   and a string such as `'123'` could be read as a number. Pass strings and arrays as plain PHP
   values; **a JSON string you encoded yourself is now sent as a string**, so pass the array
   instead. Other services are unchanged.
-
 - **Breaking:** `$syno->calendar->event`'s `set`, `list` and `get` go out as v5 (they were v3,
   v3 and v4), matching `create` and `delete`. v1–v4 are an older generation with different field
   names, so a payload built for the old versions will not fit:
@@ -25,7 +26,8 @@ backward-compatible additions — the same axis Composer's `^0.2` constraint use
   - `list` takes `cal_id_list` (an array of calendar ids) with `start`/`end`, and answers
     `{list: [...]}` with recurring events **expanded into one entry per occurrence** — the same
     `evt_id` can appear many times.
-  - `get` takes `evt_id` (plus `recurrence_id` for one occurrence).
+  - `get` takes `evt_id`, or `ical_uid` with `cal_id` (plus `recurrence_id` for one
+    occurrence).
   - `set` takes the event's input fields — `evt_id`, `cal_id`, `original_cal_id`, `dav_etag`,
     `summary`, `description`, `color`, `is_all_day`, `tz_id`, `dtstart`, `dtend`,
     `is_repeat_evt`, `participant`, `notify_setting`, `attachments`, `location_info`,
@@ -140,7 +142,8 @@ Neither had a caller, but both were public, which is what makes this a minor bum
 
 First public release. PHP 8.2+, PSR-18/17/7 interfaces only — no HTTP implementation bundled.
 
-[Unreleased]: https://github.com/sejongtf/php-synology/compare/0.2.4...0.x
+[Unreleased]: https://github.com/sejongtf/php-synology/compare/0.3.0...0.x
+[0.3.0]: https://github.com/sejongtf/php-synology/compare/0.2.4...0.3.0
 [0.2.4]: https://github.com/sejongtf/php-synology/compare/0.2.3...0.2.4
 [0.2.3]: https://github.com/sejongtf/php-synology/compare/0.2.2...0.2.3
 [0.2.2]: https://github.com/sejongtf/php-synology/compare/0.2.1...0.2.2
