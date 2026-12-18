@@ -7,6 +7,8 @@ backward-compatible additions — the same axis Composer's `^0.2` constraint use
 
 ## [Unreleased]
 
+## [0.2.4] — 2026-12-18
+
 ### Added
 
 - `CalendarException` describes Calendar's own error codes 9001–9023 — for example 9004 when
@@ -20,6 +22,13 @@ backward-compatible additions — the same axis Composer's `^0.2` constraint use
   `set_exdate` and `set_personal_property`, all at v5. They take v5 field names
   (`notify_setting`, `tz_id`, `dtstart` in Unix seconds). `set`, `list` and `get` are still
   pinned to v3/v4 and take the older names, so don't reuse one payload across the two.
+
+### Changed
+
+- The package as Composer installs it now carries only what runs in your process: `src/`,
+  `composer.json`, both READMEs, `CHANGELOG.md` and `LICENSE`. `tests/`, `tools/` and the
+  registry dumps under `resources/registry/` no longer land in `vendor/`. Nothing loads them at
+  runtime; if you were reading the dumps, ask the NAS with `$syno->discover()` instead.
 
 ### Fixed
 
@@ -102,7 +111,8 @@ Neither had a caller, but both were public, which is what makes this a minor bum
 
 First public release. PHP 8.2+, PSR-18/17/7 interfaces only — no HTTP implementation bundled.
 
-[Unreleased]: https://github.com/sejongtf/php-synology/compare/0.2.3...0.x
+[Unreleased]: https://github.com/sejongtf/php-synology/compare/0.2.4...0.x
+[0.2.4]: https://github.com/sejongtf/php-synology/compare/0.2.3...0.2.4
 [0.2.3]: https://github.com/sejongtf/php-synology/compare/0.2.2...0.2.3
 [0.2.2]: https://github.com/sejongtf/php-synology/compare/0.2.1...0.2.2
 [0.2.1]: https://github.com/sejongtf/php-synology/compare/0.2.0...0.2.1
