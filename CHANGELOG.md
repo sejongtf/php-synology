@@ -13,6 +13,13 @@ backward-compatible additions — the same axis Composer's `^0.2` constraint use
   the `dav_etag` you sent no longer matches, 9009 for an invalid parameter. They used to read
   `Unknown error code: 9004`. Only the message is new: the class, the 400–421 table and
   `getErrorCode()` are unchanged.
+- `$syno->calendar->cal->set([...])` sends `SYNO.Cal.Cal` v5 `set`; it used to throw
+  `BadMethodCallException` ("not implemented"). Send the whole calendar as `get` returns it, not
+  only the fields you change — the server appears to check every field as required.
+- `$syno->calendar->event` gains `subevent_set`, `invite_event_set`, `invite_subevent_set`,
+  `set_exdate` and `set_personal_property`, all at v5. They take v5 field names
+  (`notify_setting`, `tz_id`, `dtstart` in Unix seconds). `set`, `list` and `get` are still
+  pinned to v3/v4 and take the older names, so don't reuse one payload across the two.
 
 ### Fixed
 

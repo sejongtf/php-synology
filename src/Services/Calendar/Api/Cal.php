@@ -4,9 +4,18 @@ declare(strict_types=1);
 
 namespace Sejongtf\Synology\Services\Calendar\Api;
 
-use BadMethodCallException;
 use Sejongtf\Synology\Api;
 
+/**
+ * SYNO.Cal.Cal
+ *
+ * `set` 은 바뀐 필드만 보내는 방식이 아니다. 패키지 바이너리를 보면 서버가 `cal_id`,
+ * `original_cal_id` 와 `create` 의 필드(`cal_type` 제외)를 모두 필수로 검사하므로,
+ * `get` 으로 받은 캘린더를 통째로 고쳐 보내는 것이 안전하다(정적 분석, 실기기 미확인).
+ *
+ * @method array|null create(array $params)
+ * @method array|null set(array $params)
+ */
 class Cal extends Api
 {
     const API_NAME = 'SYNO.Cal.Cal';
@@ -20,7 +29,7 @@ class Cal extends Api
     ];
 
     /**
-     * @param  string  $calType  'todo', 'event' 중 하나
+     * @param  string  $calType  'event', 'todo', 'all' 중 하나
      * @return array
      */
     public function list(string $calType)
@@ -34,14 +43,6 @@ class Cal extends Api
     public function get(string $calId)
     {
         return $this->request('get', 5, ['cal_id' => $calId]);
-    }
-
-    /**
-     * @return array
-     */
-    public function set(array $params)
-    {
-        throw new BadMethodCallException('This feature is not implemented.');
     }
 
     /**

@@ -89,4 +89,34 @@ class RequestShapeTest extends TestCase
         $this->assertNull((new Cal($client))->delete('/admin/home/'));
         $this->assertNull((new Event($client))->delete(42));
     }
+
+    /**
+     * 예전에는 "not implemented" 를 던졌다. 이제 __call 로 v5 set 이 나간다.
+     */
+    public function test_calendar_set_goes_out_as_v5(): void
+    {
+        $client = new FakeConnection;
+        (new Cal($client))->set(['cal_id' => '/admin/home/', 'cal_displayname' => '팀']);
+
+        $call = $client->lastCall();
+
+        $this->assertSame(['SYNO.Cal.Cal', 5, 'set'], [$call['api'], $call['version'], $call['method']]);
+        $this->assertSame('팀', $call['params']['cal_displayname']);
+    }
+
+    /**
+     * set·list·get 은 아직 v3/v4 에 고정돼 있다. 새로 연 v5 전용 메서드가 그 핀을 따라
+     * 옛 버전으로 나가면 DSM 이 103/104 로 거절한다.
+     */
+    public function test_event_v5_only_methods_go_out_as_v5(): void
+    {
+        $client = new FakeConnection;
+        $event = new Event($client);
+
+        foreach (['subevent_set', 'invite_event_set', 'invite_subevent_set', 'set_exdate', 'set_personal_property'] as $method) {
+            $event->{$method}(['evt_id' => 42]);
+
+            $this->assertSame([$method, 5], [$client->lastCall()['method'], $client->lastCall()['version']], $method);
+        }
+    }
 }

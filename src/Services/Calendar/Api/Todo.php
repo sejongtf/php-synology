@@ -12,6 +12,10 @@ use Sejongtf\Synology\Api;
  * @method array set(array $params)
  * @method array create(array $params)
  * @method array delete(array $params)
+ * @method array count_todo(array $params)
+ * @method array clean_complete(array $params)
+ * @method array list_count(array $params)
+ * @method array set_order(array $params)
  * @method array search(array $params)
  */
 class Todo extends Api
