@@ -31,8 +31,12 @@ class Event extends Api
         'reply' => 1,
     ];
 
-    public function delete($evt_id): void
+    /**
+     * @param  int  $evt_id  일정 ID
+     * @return array|null
+     */
+    public function delete($evt_id)
     {
-        $this->request('delete', 5, ['evt_id' => $evt_id]);
+        return $this->request(__FUNCTION__, $this->methods[__FUNCTION__], ['evt_id' => $evt_id]);
     }
 }

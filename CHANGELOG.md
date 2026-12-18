@@ -7,6 +7,14 @@ backward-compatible additions — the same axis Composer's `^0.2` constraint use
 
 ## [Unreleased]
 
+### Fixed
+
+- `$syno->calendar->cal->delete()` and `$syno->calendar->event->delete()` return the response
+  `data` (`array|null`) like every other API call, instead of throwing it away. A DSM error now
+  comes back as `null`. If DSM answers a successful delete with no `data` key, that is `null`
+  too — call `raw('delete', params: [...])->success()` when you need to tell the two apart.
+  `Event::delete()` no longer declares `: void`.
+
 ## [0.2.3] — 2026-07-30
 
 ### Added

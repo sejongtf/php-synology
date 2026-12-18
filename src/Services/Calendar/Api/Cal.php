@@ -45,10 +45,10 @@ class Cal extends Api
     }
 
     /**
-     * @return array
+     * @return array|null
      */
     public function delete(string $calId)
     {
-        $this->request('delete', 5, ['cal_id' => $calId]);
+        return $this->request(__FUNCTION__, $this->methods[__FUNCTION__], ['cal_id' => $calId]);
     }
 }
