@@ -410,6 +410,15 @@ two against each other.
 > When you re-dump, re-dump every file if you can, and say in the commit message which DSM
 > version it came from.
 
+**`SYNO.Cal.Event` is the one open case.** `set`/`list`/`set_attach` sit at v3 and `get` at v4 —
+the 2.4-era generation, whose field names differ from v5's (`evt_notify_setting` vs
+`notify_setting`, string times vs Unix seconds) — while `create`, `delete` and the v5-only
+methods (`subevent_set`, `set_exdate`, …) are v5, so one class speaks two dialects. Unlike the
+pins above, nothing records why the old versions were chosen, and a static look at the Calendar
+3.0.5 package found its web UI no longer calls them. `tests/Integration/CalendarTest.php` exists
+to settle it: run it against a NAS before moving those pins, and ship a move as a minor
+(breaking) release, because the parameter shapes change under the caller.
+
 What `discover()` does and does not do: it always returns the fetched `ApiRegistry`, but it only
 *applies* anything when the connection is the shipped `Http\Connection` — the merge sits behind
 an `instanceof Http\Connection` guard, because `useRegistry()` is not part of
