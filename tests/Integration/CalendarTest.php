@@ -211,7 +211,7 @@ class CalendarTest extends IntegrationTestCase
 
     /**
      * filter_complete 가 실제로 거르면 yes 와 no 가 all 을 나눈다. 무시되면 둘 다 all 과 같아
-     * 합이 두 배가 된다.
+     * 합이 두 배가 된다. filter_due 는 값을 몰라 보고만 한다.
      */
     public function test_todo_v5_list_filters_narrow_the_result(): void
     {
@@ -232,12 +232,27 @@ class CalendarTest extends IntegrationTestCase
         $this->report(sprintf('Todo v5 list filter_complete: all %d / yes %d / no %d (필터 없음 %d)', $all, $done, $open, $count([])));
         $this->assertSame($all, $done + $open, '완료·미완료가 전체를 나누지 않습니다. 필터 값이 무시됐거나 값 이름이 다릅니다.');
 
-        $this->report(sprintf(
-            'Todo v5 list filter_due: all %d / yes %d / no %d',
-            $count(['filter_due' => 'all']),
-            $count(['filter_due' => 'yes']),
-            $count(['filter_due' => 'no']),
-        ));
+        // filter_due 는 받는 값이 확인되지 않았다. 'all' 은 되지만 'yes' 만 보내면 9009 다(실측).
+        // 기준 시각 `due` 와 짝인지, 값 이름이 다른지 알아보려고 후보를 보내 보고 결과만 남긴다.
+        // 이 패키지가 기대는 값이 아니므로 실패해도 테스트를 떨어뜨리지 않는다.
+        $due = time() + self::YEAR;
+
+        foreach ([
+            ['filter_due' => 'all'],
+            ['filter_due' => 'yes'],
+            ['filter_due' => 'yes', 'due' => $due],
+            ['filter_due' => 'no', 'due' => $due],
+            ['filter_due' => true],
+            ['filter_due' => true, 'due' => $due],
+            ['due' => $due],
+        ] as $params) {
+            $r = $todo->raw('list', params: $params);
+            $this->report(sprintf(
+                'Todo v5 list %s: %s',
+                json_encode($params),
+                $r?->success() ? count($this->items($r->data() ?? [])).'개' : $this->outcome($r),
+            ));
+        }
 
         $counted = $todo->raw('count_todo', params: ['filter_complete' => 'all']);
         $this->report('Todo v5 count_todo: '.($counted?->success() ? json_encode($counted->data(), JSON_UNESCAPED_UNICODE) : $this->outcome($counted)));
