@@ -71,7 +71,7 @@ class RequestShapeTest extends TestCase
 
         $this->assertSame(['deleted' => true], (new Cal($client))->delete('/admin/home/'));
         $this->assertSame(
-            ['api' => 'SYNO.Cal.Cal', 'version' => 5, 'method' => 'delete', 'params' => ['cal_id' => '/admin/home/', '_sid' => 'SID123']],
+            ['api' => 'SYNO.Cal.Cal', 'version' => 5, 'method' => 'delete', 'params' => ['cal_id' => '"\\/admin\\/home\\/"', '_sid' => 'SID123']],
             $client->lastCall(),
         );
 
@@ -101,7 +101,7 @@ class RequestShapeTest extends TestCase
         $call = $client->lastCall();
 
         $this->assertSame(['SYNO.Cal.Cal', 5, 'set'], [$call['api'], $call['version'], $call['method']]);
-        $this->assertSame('팀', $call['params']['cal_displayname']);
+        $this->assertSame('"팀"', $call['params']['cal_displayname']);
     }
 
     /**
@@ -118,6 +118,61 @@ class RequestShapeTest extends TestCase
             $event->{$method}(['evt_id' => 42]);
 
             $this->assertSame([$method, 5], [$client->lastCall()['method'], $client->lastCall()['version']], $method);
+        }
+    }
+
+    /**
+     * Calendar 핸들러는 값을 JSON 으로 읽어서 날것의 빈 문자열(`color=`)을 9009 로 거절한다
+     * (실측). Calendar API 에서는 문자열도 인용하고, 숫자·bool·배열은 지금처럼 다룬다.
+     */
+    public function test_calendar_quotes_string_params_but_not_the_sid(): void
+    {
+        $client = new FakeConnection;
+        (new Event($client))->set([
+            'summary' => '테스트 "일정"',
+            'color' => '',
+            'dtstart' => 1797566400,
+            'is_all_day' => false,
+            'participant' => [],
+            'location_info' => ['name' => '회사'],
+        ]);
+
+        $this->assertSame([
+            'summary' => '"테스트 \\"일정\\""',
+            'color' => '""',
+            'dtstart' => 1797566400,
+            'is_all_day' => false,
+            'participant' => '[]',
+            'location_info' => '{"name":"회사"}',
+            '_sid' => 'SID123',
+        ], $client->lastCall()['params']);
+    }
+
+    /**
+     * 다른 서비스는 문자열을 날것으로 보낸다. 그쪽은 실기기에서 그게 맞다고 확인했다.
+     */
+    public function test_other_services_keep_strings_raw(): void
+    {
+        $client = new FakeConnection;
+        (new Util($client))->list_user_group(1, type: 'user');
+
+        $this->assertSame('user', $client->lastCall()['params']['type']);
+    }
+
+    /**
+     * 코드젠이 Calendar 에 새 클래스를 만들면 QUOTE_STRINGS 를 달지 않는다. 여기서 잡는다.
+     */
+    public function test_every_calendar_api_and_only_those_quote_strings(): void
+    {
+        foreach (glob(__DIR__.'/../src/Services/*/Api/{,*/}*.php', GLOB_BRACE) as $file) {
+            $relative = substr($file, strlen(__DIR__.'/../src/'), -4);
+            $class = 'Sejongtf\\Synology\\'.str_replace('/', '\\', $relative);
+
+            $this->assertSame(
+                str_starts_with($class::API_NAME, 'SYNO.Cal.'),
+                $class::QUOTE_STRINGS,
+                $class.' ('.$class::API_NAME.')',
+            );
         }
     }
 }

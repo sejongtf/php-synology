@@ -372,7 +372,8 @@ constraints; the last two are the division of labour with this package.
   query string. Keeping `api`, `version` and `method` in the body means even a parameterless
   call has a non-empty one.
 - In the `$params` you receive, **arrays are already JSON strings** (`Api::raw()` does that).
-  Encoding them again double-encodes. Bools and nulls, on the other hand, may arrive as plain
+  Encoding them again double-encodes. For Calendar (`SYNO.Cal.*`) strings arrive JSON-quoted
+  as well, because its handlers read every value as JSON. Bools and nulls, on the other hand, may arrive as plain
   PHP values and are yours to handle — bools as the strings `'true'`/`'false'`, nulls dropped
   entirely (handing a bool to `http_build_query` yields `1`/`0`, which DSM misreads).
 - `_sid` is put there by `Api::raw()`, and retrying an expired session is up to the

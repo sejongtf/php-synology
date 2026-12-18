@@ -21,6 +21,9 @@ class InviteMailInit extends Api
 {
     const API_NAME = 'SYNO.Cal.InviteMailInit';
 
+    // Calendar 핸들러는 값을 JSON 으로 읽는다. Api::QUOTE_STRINGS 참고.
+    const QUOTE_STRINGS = true;
+
     /** @var array<string, int> */
     protected array $methods = [
         'token' => 5,

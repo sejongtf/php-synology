@@ -144,8 +144,9 @@ into cached APIs, dropping any that lack `setConnection()` so they get rebuilt.
 `protected $methods = ['method' => version]`.
 
 - `raw()` is the single request path: it resolves the version (explicit → `$methods` → 1),
-  appends `_sid` when `const AUTH` is true, and **JSON-encodes array param values only** —
-  strings pass through untouched, so never pre-encode *and* pass an array.
+  **JSON-encodes array param values only** — strings pass through untouched, so never
+  pre-encode *and* pass an array — and then appends `_sid` when `const AUTH` is true. The one
+  exception to "arrays only" is `const QUOTE_STRINGS`, below.
 - Everything else (`bool`, `null`) reaches the connection as a PHP value;
   `Http\Connection::prepare()` is what turns bools into `'true'`/`'false'` and drops nulls.
 - `request()` is literally `raw()?->data()` — README covers when a consumer should reach for
@@ -158,6 +159,23 @@ into cached APIs, dropping any that lack `setConnection()` so they get rebuilt.
 > blanket encoding looks correct. It isn't needed: an integration run against real hardware
 > confirmed DSM handles raw strings. `ApiRegistry::requiresJsonParams()` exposes the flag if
 > some future API ever does need it.
+
+**Calendar is that API, and it is opted in per class, not by registry flag.** Every
+`Services\Calendar\Api` class sets `const QUOTE_STRINGS = true`, and `raw()` then
+`json_encode`s string values too. Measured on Calendar 3.0: its handlers read each value as
+JSON, so a raw empty string (`color=`) fails `SYNO.Cal.Event::set` with 9009 while `color=""`
+passes — and a raw `123` or `true` would parse as the wrong type. The web UI quotes every
+string, so that is what the flag does. Non-empty raw strings did pass, which is why the rest of
+the package keeps them raw; don't widen the flag past `SYNO.Cal.*` without a measurement.
+
+- **`_sid` is appended after the encoding** so it is never quoted. Moved back above the
+  `array_map`, it would go out as `"…"` on every Calendar call, which no session matches.
+- On a quoting class a caller must pass arrays, not pre-encoded JSON strings — those now get
+  wrapped as a JSON string.
+- The dumps carry no `requestFormat`, so `requiresJsonParams()` cannot drive this; the flag is a
+  class constant beside `AUTH`. `RequestShapeTest` checks that every `SYNO.Cal.*` class, and
+  only those, sets it — codegen does not, so a newly generated Calendar class must get it by
+  hand.
 
 ### Connection
 

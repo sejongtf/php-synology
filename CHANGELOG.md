@@ -9,6 +9,13 @@ backward-compatible additions — the same axis Composer's `^0.2` constraint use
 
 ### Changed
 
+- **Breaking:** every Calendar API (`$syno->calendar->…`) now sends string parameters
+  JSON-quoted, as the Calendar web UI does. Calendar reads each value as JSON, so an empty
+  string sent raw — `color: ''`, or `tz_id: ''` for an all-day event — was rejected with 9009,
+  and a string such as `'123'` could be read as a number. Pass strings and arrays as plain PHP
+  values; **a JSON string you encoded yourself is now sent as a string**, so pass the array
+  instead. Other services are unchanged.
+
 - **Breaking:** `$syno->calendar->event`'s `set`, `list` and `get` go out as v5 (they were v3,
   v3 and v4), matching `create` and `delete`. v1–v4 are an older generation with different field
   names, so a payload built for the old versions will not fit:
@@ -19,7 +26,11 @@ backward-compatible additions — the same axis Composer's `^0.2` constraint use
     `{list: [...]}` with recurring events **expanded into one entry per occurrence** — the same
     `evt_id` can appear many times.
   - `get` takes `evt_id` (plus `recurrence_id` for one occurrence).
-  - `set` expects the whole event as `get` returns it, including `dav_etag`.
+  - `set` takes the event's input fields — `evt_id`, `cal_id`, `original_cal_id`, `dav_etag`,
+    `summary`, `description`, `color`, `is_all_day`, `tz_id`, `dtstart`, `dtend`,
+    `is_repeat_evt`, `participant`, `notify_setting`, `attachments`, `location_info`,
+    `personal_property` — and answers with the updated event. `get` does not return `cal_id`;
+    take it from the calendar list. Leave `repeat_setting` out for an event that does not repeat.
 
   On Calendar 3.0, v4 `get` given `evt_id` and `cal_id` was measured failing with 121. To keep
   the old behaviour of `list` (v3 still answers), name the version:

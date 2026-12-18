@@ -33,6 +33,17 @@ abstract class Api
      */
     const AUTH = true;
 
+    /**
+     * 문자열 파라미터도 JSON 으로 인용해 보낼지.
+     *
+     * 대부분의 DSM API 는 문자열을 날것으로 받는다(실기기 확인). 그런데 Calendar(`SYNO.Cal.*`)
+     * 핸들러는 값을 JSON 으로 읽어서, 날것의 빈 문자열(`color=`)은 해석하지 못해 9009 로
+     * 거절하고 `""` 로 인용해야 받는다(실측). `123`·`true` 처럼 JSON 으로 읽히는 문자열은
+     * 다른 형으로 해석될 수도 있다. 웹 UI 가 문자열을 전부 인용하는 것과 같게, 이 상수를 켠
+     * 클래스에서는 `raw()` 가 문자열을 `json_encode` 한다. `_sid` 는 인용하지 않는다.
+     */
+    const QUOTE_STRINGS = false;
+
     /** @var array<string, int> DSM 메서드 이름 => 보낼 버전 */
     protected array $methods = [];
 
@@ -102,21 +113,27 @@ abstract class Api
 
         $version ??= $this->methods[$method] ?? 1;
 
-        if ($this->getAuth() && $sid = $this->getSid()) {
-            $params['_sid'] = $sid;
-        }
-
         // DSM 은 배열 파라미터를 JSON 문자열로 기대한다. 배열 값만 자동 인코딩하고,
-        // 이미 문자열로 넘어온 값은 그대로 통과시킨다(이중 인코딩 없음).
+        // 이미 문자열로 넘어온 값은 그대로 통과시킨다(이중 인코딩 없음). QUOTE_STRINGS 를 켠
+        // API 만 문자열도 인코딩한다 — 그쪽에서는 미리 인코딩한 JSON 문자열을 넘기면 문자열로
+        // 한 번 더 감싸지므로 배열로 넘겨야 한다.
         //
         // **인코딩은 여기 한 곳에서만 한다.** Api 메서드가 손으로 json_encode 해서 넘기면
         // 여기서 다시 하지는 않지만 플래그가 달라져 같은 값이 두 모양으로 나간다.
         // JSON_UNESCAPED_UNICODE 는 한글을 \uXXXX 로 부풀리지 않기 위한 것이고,
         // Http\Connection::prepare() 의 방어용 분기도 같은 플래그를 쓴다.
+        $quote = static::QUOTE_STRINGS;
         $params = array_map(
-            fn ($value) => is_array($value) ? json_encode($value, JSON_UNESCAPED_UNICODE) : $value,
+            fn ($value) => is_array($value) || ($quote && is_string($value))
+                ? json_encode($value, JSON_UNESCAPED_UNICODE)
+                : $value,
             $params,
         );
+
+        // 인코딩 뒤에 붙인다. sid 는 세션 키라 인용하면 안 된다.
+        if ($this->getAuth() && $sid = $this->getSid()) {
+            $params['_sid'] = $sid;
+        }
 
         return $connection->request($this->getApiName(), $version, $method, $params);
     }

@@ -20,6 +20,9 @@ class InviteMail extends Api
 {
     const API_NAME = 'SYNO.Cal.InviteMail';
 
+    // Calendar 핸들러는 값을 JSON 으로 읽는다. Api::QUOTE_STRINGS 참고.
+    const QUOTE_STRINGS = true;
+
     // authLevel 0 — 세션을 쓰지 않는다.
     const AUTH = false;
 

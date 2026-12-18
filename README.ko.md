@@ -362,7 +362,8 @@ api=SYNO.Contacts.Contact&version=2&method=list&addressbook_id=3&_sid=…
 - 본문이 빈 POST 는 라우팅이 쿼리에 있어도 오류 101 로 거절됩니다. `api` `version`
   `method` 를 본문에 두면 인자 없는 호출에서도 본문이 비지 않습니다.
 - 넘어오는 `$params` 에서 **배열은 이미 JSON 문자열입니다**(`Api::raw()` 가 합니다). 다시
-  인코딩하면 이중 인코딩이 됩니다. 반대로 bool 과 null 은 PHP 값 그대로 올 수 있으므로
+  인코딩하면 이중 인코딩이 됩니다. Calendar(`SYNO.Cal.*`) 는 핸들러가 모든 값을 JSON 으로
+  읽기 때문에 문자열도 JSON 으로 인용된 채 넘어옵니다. 반대로 bool 과 null 은 PHP 값 그대로 올 수 있으므로
   구현이 처리해야 합니다 — bool 은 `'true'`/`'false'` 문자열로, null 은 아예 빼는 게
   맞습니다(`http_build_query` 에 그냥 넘기면 `1`/`0` 이 되어 DSM 이 잘못 읽습니다).
 - `_sid` 는 `Api::raw()` 가 넣어 주고, 세션 만료 재시도는 구현 몫입니다. 기본

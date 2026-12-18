@@ -24,7 +24,8 @@ to "fix"; the reasoning is in the named section of CONTRIBUTING.md.
 
 - **Don't JSON-encode string params.** Raw strings are correct, whatever the official examples
   show. Arrays are encoded once, in `Api::raw()`; never `json_encode()` in an Api method.
-  (Design › Api)
+  The one exception is `SYNO.Cal.*`, whose classes set `QUOTE_STRINGS` (measured) — don't widen
+  it, and keep `_sid` appended after the encoding. (Design › Api)
 - **Don't put `SynoToken` in the body, don't send an empty body, don't move routing keys to the
   URL.** They fail with 119 and 101. (Design › Wire format)
 - **`_sid` belongs to `Api::raw()`, `SynoToken` to `Http\Connection`** — don't collapse them.
