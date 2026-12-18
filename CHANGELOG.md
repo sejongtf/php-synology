@@ -7,6 +7,13 @@ backward-compatible additions — the same axis Composer's `^0.2` constraint use
 
 ## [Unreleased]
 
+### Added
+
+- `CalendarException` describes Calendar's own error codes 9001–9023 — for example 9004 when
+  the `dav_etag` you sent no longer matches, 9009 for an invalid parameter. They used to read
+  `Unknown error code: 9004`. Only the message is new: the class, the 400–421 table and
+  `getErrorCode()` are unchanged.
+
 ### Fixed
 
 - `$syno->calendar->cal->delete()` and `$syno->calendar->event->delete()` return the response

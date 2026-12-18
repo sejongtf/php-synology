@@ -332,6 +332,13 @@ Hierarchy: `Exceptions\RequestException` (holds the PSR response) → `ApiExcept
 because the Calendar guide words the same codes differently. `TransportException` sits apart —
 failures before any response exists. README lists which code table each class carries.
 
+`CalendarException`'s table has two parts. 400–421/599 come from the Calendar API Guide 2.4;
+a static look at the Calendar 3.0.5 package found no trace of Calendar using that range, but it
+stays — the guide documents it and the `FileOperationException` parent hangs on it. 9001–9023
+are Calendar's own codes, which the guide omits: they come from the package's UI error table
+(`ui/syno-cal-err-code.json`), which holds only message keys, so the English wording is ours and
+each line keeps the original key in a comment. 2.4.8 had 9001–9014; the rest arrived with 3.0.
+
 `ErrorMapper` never selects `FileOperationException` itself: the package ships no FileStation
 service, so today the file-operation table is reachable only through `CalendarException`. It
 stays a class of its own because that table is shared, not Calendar's — a FileStation service

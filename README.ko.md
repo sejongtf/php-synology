@@ -268,7 +268,7 @@ DSM 은 오류 코드 표를 여러 벌 쓰고 숫자가 겹칩니다(로그인 
 | `ApiException` | 공통 100–160 | 기본값 |
 | `AuthException` | 로그인 400–410, 그리고 세션 만료 106/107/119 | `SYNO.API.Auth`, 그리고 어느 API 든 106/107/119 |
 | `FileOperationException` | 파일 연산 400–421, 599 | `CalendarException` 의 부모. 직접 선택되지는 않습니다 |
-| `Services\Calendar\CalendarException` | 같은 코드에 Calendar 가이드 문구 | `SYNO.Cal.*` |
+| `Services\Calendar\CalendarException` | 같은 코드에 Calendar 가이드 문구, 그리고 Calendar 고유 코드 9001–9023 | `SYNO.Cal.*` |
 | `TransportException` | — | 응답이 오기 전 실패(DNS, 연결 거부, TLS) |
 
 `ApiException` 계열은 전부 `RequestException` 을 상속하고 `$e->response` 로 PSR-7 응답을

@@ -71,6 +71,23 @@ class ErrorCodeTest extends TestCase
         $this->assertStringContainsString('Invalid user does this file operation', $fileOperation->getMessage());
     }
 
+    /**
+     * 9001 부터는 Calendar 고유 코드다. 가이드 표(400–421)만 있던 때는 전부
+     * "Unknown error code" 로 나왔다.
+     */
+    public function test_calendar_describes_its_own_9000_codes(): void
+    {
+        $this->assertStringContainsString('dav_etag mismatch', (new CalendarException($this->psr(), 9004))->getMessage());
+        $this->assertStringContainsString('Invalid parameter', (new CalendarException($this->psr(), 9009))->getMessage());
+        $this->assertStringContainsString('API relay failed', (new CalendarException($this->psr(), 9023))->getMessage());
+
+        // 끝 번호 다음은 여전히 모른다고 말한다.
+        $this->assertStringContainsString('Unknown error code: 9024', (new CalendarException($this->psr(), 9024))->getMessage());
+
+        // Calendar 만의 표다. 부모인 파일 연산 표로 새어 나가지 않는다.
+        $this->assertStringContainsString('Unknown error code: 9004', (new FileOperationException($this->psr(), 9004))->getMessage());
+    }
+
     public function test_auth_exception_classifies_otp_and_credential_failures(): void
     {
         $this->assertTrue((new AuthException($this->psr(), 403))->requiresOtp());

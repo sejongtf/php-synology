@@ -275,7 +275,7 @@ operation are different errors). That is why the exception classes are split one
 | `ApiException` | common 100–160 | the default |
 | `AuthException` | login 400–410, plus session expiry 106/107/119 | `SYNO.API.Auth`, and 106/107/119 from any API |
 | `FileOperationException` | file operations 400–421, 599 | parent of `CalendarException`; never selected on its own |
-| `Services\Calendar\CalendarException` | same codes, worded by the Calendar guide | `SYNO.Cal.*` |
+| `Services\Calendar\CalendarException` | same codes, worded by the Calendar guide, plus Calendar's own 9001–9023 | `SYNO.Cal.*` |
 | `TransportException` | — | failure before any response (DNS, refused connection, TLS) |
 
 Every `ApiException` descends from `RequestException` and carries the PSR-7 response on
