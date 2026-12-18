@@ -7,6 +7,24 @@ backward-compatible additions — the same axis Composer's `^0.2` constraint use
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** `$syno->calendar->event`'s `set`, `list` and `get` go out as v5 (they were v3,
+  v3 and v4), matching `create` and `delete`. v1–v4 are an older generation with different field
+  names, so a payload built for the old versions will not fit:
+  - Times are Unix seconds (`dtstart`, `dtend`, `start`, `end`), and the time zone key is
+    `tz_id`. Reminders are `notify_setting`, repeats `repeat_setting`, the occurrence key
+    `recurrence_id` (underscore).
+  - `list` takes `cal_id_list` (an array of calendar ids) with `start`/`end`, and answers
+    `{list: [...]}` with recurring events **expanded into one entry per occurrence** — the same
+    `evt_id` can appear many times.
+  - `get` takes `evt_id` (plus `recurrence_id` for one occurrence).
+  - `set` expects the whole event as `get` returns it, including `dav_etag`.
+
+  On Calendar 3.0, v4 `get` given `evt_id` and `cal_id` was measured failing with 121. To keep
+  the old behaviour of `list` (v3 still answers), name the version:
+  `$syno->calendar->event->request('list', version: 3, params: [...])`.
+
 ## [0.2.4] — 2026-12-18
 
 ### Added

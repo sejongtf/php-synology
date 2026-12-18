@@ -410,14 +410,18 @@ two against each other.
 > When you re-dump, re-dump every file if you can, and say in the commit message which DSM
 > version it came from.
 
-**`SYNO.Cal.Event` is the one open case.** `set`/`list`/`set_attach` sit at v3 and `get` at v4 —
-the 2.4-era generation, whose field names differ from v5's (`evt_notify_setting` vs
-`notify_setting`, string times vs Unix seconds) — while `create`, `delete` and the v5-only
-methods (`subevent_set`, `set_exdate`, …) are v5, so one class speaks two dialects. Unlike the
-pins above, nothing records why the old versions were chosen, and a static look at the Calendar
-3.0.5 package found its web UI no longer calls them. `tests/Integration/CalendarTest.php` exists
-to settle it: run it against a NAS before moving those pins, and ship a move as a minor
-(breaking) release, because the parameter shapes change under the caller.
+**`SYNO.Cal.Event` was moved deliberately, and only to v5.** `set`/`list` used to sit at v3 and
+`get` at v4 — the 2.4-era generation, whose field names differ from v5's (`evt_notify_setting`
+vs `notify_setting`, string times vs Unix seconds) — while `create` and `delete` were v5, so one
+class spoke two dialects. Nothing recorded why the old versions were chosen.
+`tests/Integration/CalendarTest.php` settled it (December 2026, Calendar 3.0, Event advertising
+1–6): v5 `list` narrows by `start`/`end` and answers `{list: [...]}` with recurring events
+expanded into occurrences, v5 `get` works by `evt_id`, and v4 `get` failed with 121. v3 `list`
+still answers, so a caller who needs it names the version at the call site. `set` moved with
+them on the strength of `create` already being v5; it is a write, so the suite cannot check it.
+**Not v6:** v6 only adds two optional keys (`invite_mail_info`, `notify_suppress`), and Calendar
+3.0 installs without v6 exist — the dump in this repository is one. `search`/`reply` exist only
+in v1 and `set_attach` only in v2–v3, so those stay where they are.
 
 What `discover()` does and does not do: it always returns the fetched `ApiRegistry`, but it only
 *applies* anything when the connection is the shipped `Http\Connection` — the merge sits behind

@@ -299,10 +299,12 @@ MailPlusServer 는 65개 중 대부분이 관리자용 내부 API 라 쓰는 것
 
 각 API 클래스가 보내는 버전은 클래스에 적힌 값으로 **고정**돼 있습니다. 일부러 낮게 묶어 둔
 것도 있습니다 — 예를 들어 `SYNO.API.Auth` 는 7 이 있어도 6 으로 보냅니다. 7 에서 `token`
-메서드가 없어졌기 때문입니다. 다른 버전이 필요하면 호출할 때 직접 지정하면 됩니다.
+메서드가 없어졌기 때문입니다. Calendar 의 `SYNO.Cal.Event` 는 6 이 없는 Calendar 3.0
+설치본이 있어서 5 로 보냅니다. 다른 버전이 필요하면 호출할 때 직접 지정하면 됩니다.
 
 ```php
 $syno->chat->channel->request('list', version: 5, params: [...]);
+$syno->calendar->event->request('list', version: 3, params: [...]);   // 0.3 이전의 Event 버전
 ```
 
 ## API 디스커버리

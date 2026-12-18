@@ -13,9 +13,10 @@ use Sejongtf\Synology\Synology;
 /**
  * Calendar 패키지(3.0.x)를 정적 분석해 정리한 사양 가운데 실기기로만 확인할 수 있는 것.
  *
- * 가장 큰 질문은 Event 의 버전 고정이다. `set`·`list` 는 v3, `get` 은 v4 — 필드 이름이 다른
- * 옛 세대 — 에 고정돼 있고 `create`·`delete` 는 v5 다. 핀을 v5 로 옮길지는 여기서
- * v5 가 기대대로 동작하는지, 옛 버전이 아직 응답하는지를 보고 정한다.
+ * Event 의 `set`·`list`·`get` 을 v3/v4(필드 이름이 다른 옛 세대)에서 v5 로 옮긴 근거가 여기서
+ * 나왔다(2026-12, Calendar 3.0, SYNO.Cal.Event 1–6 광고): v5 list 는 기간으로 실제로 좁혀지고
+ * v5 get 은 evt_id 로 동작하며, v4 get 은 121 로 실패했다. 다시 돌리면 그 결정이 아직 맞는지
+ * 확인된다.
  *
  * **읽기 전용이다.** 캘린더·일정·할 일을 만들거나 고치거나 지우지 않는다. 쓰기가 필요한
  * 질문(반복이 아닌 일정에 repeat_setting 이 필요한가, delete 응답에 data 가 오는가)은
@@ -71,7 +72,7 @@ class CalendarTest extends IntegrationTestCase
     }
 
     /**
-     * 핀을 v5 로 옮긴다면 기댈 호출. 기간이 무시되면 가장 이른 일정보다 앞선 하루를 물어도
+     * Event::list 가 기대는 호출. 기간이 무시되면 가장 이른 일정보다 앞선 하루를 물어도
      * 전부 온다. (1970년 같은 아주 작은 값은 IsValidTime 에 걸려 다른 이유로 실패할 수 있어
      * 쓰지 않는다.)
      */
@@ -100,6 +101,13 @@ class CalendarTest extends IntegrationTestCase
         ]), 'Event v5 list(한 일정 주변)'));
 
         $this->assertContains($one['evt_id'], array_column($around, 'evt_id'), '한 일정의 시작 시각을 덮는 창에 그 일정이 없습니다.');
+
+        // 공개 메서드도 v5 로 나가 같은 결과를 돌려준다.
+        $this->assertEquals($around, $this->items($event->list([
+            'cal_id_list' => $calIds,
+            'start' => (int) $one['dtstart'] - 60,
+            'end' => (int) $one['dtstart'] + 60,
+        ]) ?? []), 'Event::list() 가 v5 호출과 다른 결과를 돌려줬습니다.');
         $this->report(sprintf('기간 거름 OK (가장 이른 일정 전날 %d개, 한 일정 주변 %d개)', count($before), count($around)));
 
         // v6 은 v5 에 선택 키 둘(invite_mail_info, notify_suppress)을 더한 것이라 결과가 같아야 한다.
@@ -141,8 +149,9 @@ class CalendarTest extends IntegrationTestCase
     }
 
     /**
-     * 지금 이 패키지가 실제로 쓰는 버전. 막혔다면(102/103/104, 9016 deprecate_api) 핀을
-     * 옮겨야 하고, 파라미터 오류(114/120, 9009)면 버전은 살아 있는 것이다.
+     * 이 패키지가 v5 로 옮기기 전에 쓰던 버전. 옛 버전이 필요한 소비자는 호출할 때 버전을
+     * 지정해 쓸 수 있으므로, 막혔는지(102/103/104, 9016 deprecate_api) 파라미터 오류인지
+     * (114/120, 9009) 계속 보고해 둔다.
      *
      * 옛 세대의 키는 2.4.8 스키마에서 읽은 것이라 시각 형식이 확인되지 않았다. 그래서
      * 판정만 보고하고 결과를 단정하지 않는다.

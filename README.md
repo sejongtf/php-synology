@@ -307,10 +307,12 @@ confirm it against the NAS you actually talk to, using discovery below.
 
 The version each API class sends is **pinned** to the value written in the class. Some are
 deliberately held back — `SYNO.API.Auth` sends 6 even though 7 exists, because 7 dropped the
-`token` method. When you need a different version, name it at the call site.
+`token` method, and Calendar's `SYNO.Cal.Event` sends 5 because some Calendar 3.0 installs have
+no 6. When you need a different version, name it at the call site.
 
 ```php
 $syno->chat->channel->request('list', version: 5, params: [...]);
+$syno->calendar->event->request('list', version: 3, params: [...]);   // the pre-0.3 Event version
 ```
 
 ## API discovery

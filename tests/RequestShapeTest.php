@@ -105,15 +105,16 @@ class RequestShapeTest extends TestCase
     }
 
     /**
-     * set·list·get 은 아직 v3/v4 에 고정돼 있다. 새로 연 v5 전용 메서드가 그 핀을 따라
-     * 옛 버전으로 나가면 DSM 이 103/104 로 거절한다.
+     * 일정 CRUD 와 v5 전용 메서드는 모두 v5 로 나간다. set·list·get 은 v3/v4(필드 이름이 다른
+     * 옛 세대)에 고정돼 있다가 실기기 결과를 보고 옮겼다 — 특히 v4 get 은 3.0 에서 121 로
+     * 실패했다. 하나라도 옛 버전으로 돌아가면 같은 일정을 두 모양으로 보내야 한다.
      */
-    public function test_event_v5_only_methods_go_out_as_v5(): void
+    public function test_event_methods_go_out_as_v5(): void
     {
         $client = new FakeConnection;
         $event = new Event($client);
 
-        foreach (['subevent_set', 'invite_event_set', 'invite_subevent_set', 'set_exdate', 'set_personal_property'] as $method) {
+        foreach (['create', 'set', 'list', 'get', 'subevent_set', 'invite_event_set', 'invite_subevent_set', 'set_exdate', 'set_personal_property'] as $method) {
             $event->{$method}(['evt_id' => 42]);
 
             $this->assertSame([$method, 5], [$client->lastCall()['method'], $client->lastCall()['version']], $method);

@@ -35,8 +35,8 @@ to "fix"; the reasoning is in the named section of CONTRIBUTING.md.
   (Design › Session and login)
 - **In `Authenticator`, read `did` before `forget()`, and clear the OTP code before the login
   call.** Reordering either breaks enforced-2FA accounts without failing a retry-path test.
-- **Don't move version pins to the registry's `maxVersion`.** `SYNO.API.Auth` at 6 and
-  `SYNO.Chat.Channel::enter` at 2 are deliberate. Codegen drift and `미선언` lines are not bugs.
+- **Don't move version pins to the registry's `maxVersion`.** `SYNO.API.Auth` at 6,
+  `SYNO.Chat.Channel::enter` at 2 and `SYNO.Cal.Event` at 5 (not 6) are deliberate. Codegen drift and `미선언` lines are not bugs.
   Don't wire `ApiRegistry::negotiate()` into the request path. (Registry dumps, Codegen)
 - **Don't let codegen overwrite an existing Api file.**
 - **Don't merge `AuthException`'s and `FileOperationException`'s code tables** — the 400s collide.
