@@ -211,7 +211,12 @@ class CalendarTest extends IntegrationTestCase
 
     /**
      * filter_complete 가 실제로 거르면 yes 와 no 가 all 을 나눈다. 무시되면 둘 다 all 과 같아
-     * 합이 두 배가 된다. filter_due 는 값을 몰라 보고만 한다.
+     * 합이 두 배가 된다.
+     *
+     * filter_due 는 기준 시각 `due` 와 짝이다(실측). 값은 문자열 yes/no/all 이고, `due` 없이
+     * yes 를 보내거나 bool 을 보내면 9009 다. yes/no 가 정확히 무엇을 뜻하는지(기준 시각
+     * 이전·이후, 마감 없는 할 일의 처리)는 확인하지 못했으므로, 둘 중 한쪽이라도 전체보다
+     * 적게 오는지 — 필터가 무시되지 않았는지 — 만 본다.
      */
     public function test_todo_v5_list_filters_narrow_the_result(): void
     {
@@ -232,27 +237,15 @@ class CalendarTest extends IntegrationTestCase
         $this->report(sprintf('Todo v5 list filter_complete: all %d / yes %d / no %d (필터 없음 %d)', $all, $done, $open, $count([])));
         $this->assertSame($all, $done + $open, '완료·미완료가 전체를 나누지 않습니다. 필터 값이 무시됐거나 값 이름이 다릅니다.');
 
-        // filter_due 는 받는 값이 확인되지 않았다. 'all' 은 되지만 'yes' 만 보내면 9009 다(실측).
-        // 기준 시각 `due` 와 짝인지, 값 이름이 다른지 알아보려고 후보를 보내 보고 결과만 남긴다.
-        // 이 패키지가 기대는 값이 아니므로 실패해도 테스트를 떨어뜨리지 않는다.
         $due = time() + self::YEAR;
+        $dueYes = $count(['filter_due' => 'yes', 'due' => $due]);
+        $dueNo = $count(['filter_due' => 'no', 'due' => $due]);
 
-        foreach ([
-            ['filter_due' => 'all'],
-            ['filter_due' => 'yes'],
-            ['filter_due' => 'yes', 'due' => $due],
-            ['filter_due' => 'no', 'due' => $due],
-            ['filter_due' => true],
-            ['filter_due' => true, 'due' => $due],
-            ['due' => $due],
-        ] as $params) {
-            $r = $todo->raw('list', params: $params);
-            $this->report(sprintf(
-                'Todo v5 list %s: %s',
-                json_encode($params),
-                $r?->success() ? count($this->items($r->data() ?? [])).'개' : $this->outcome($r),
-            ));
-        }
+        $this->report(sprintf('Todo v5 list filter_due(+due 1년 뒤): yes %d / no %d', $dueYes, $dueNo));
+        $this->assertLessThan($all, min($dueYes, $dueNo), 'filter_due 의 yes·no 가 둘 다 전체를 돌려줬습니다. 필터가 무시된 것입니다.');
+
+        // due 없이 보내면 거절되던 것(9009)이 그대로인지만 남긴다.
+        $this->report('Todo v5 list filter_due=yes, due 없음: '.$this->outcome($todo->raw('list', params: ['filter_due' => 'yes'])));
 
         $counted = $todo->raw('count_todo', params: ['filter_complete' => 'all']);
         $this->report('Todo v5 count_todo: '.($counted?->success() ? json_encode($counted->data(), JSON_UNESCAPED_UNICODE) : $this->outcome($counted)));
