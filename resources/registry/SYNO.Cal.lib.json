@@ -10,13 +10,13 @@
     ],
     "appPriv": "SYNO.Cal.Application",
     "authLevel": 1,
+    "disableSocket": false,
     "lib": "/var/packages/Calendar/target/webapi/SYNO.Cal.AuthForeign.so",
     "maxVersion": 1,
     "methods": {
       "1": [
         {
           "create": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -25,14 +25,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "delete": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -41,14 +41,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "list": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -57,14 +57,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "get": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -73,14 +73,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "set": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -89,9 +89,10 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         }
       ]
@@ -99,7 +100,9 @@
     "minVersion": 1,
     "priority": 0,
     "priorityAdj": 0,
-    "runAs": "synocalendar"
+    "runAs": "synocalendar",
+    "socket": "",
+    "socketConnTimeout": 600
   },
   "SYNO.Cal.Cal": {
     "allowUser": [
@@ -112,6 +115,7 @@
     ],
     "appPriv": "SYNO.Cal.Application",
     "authLevel": 1,
+    "disableSocket": false,
     "lib": "/var/packages/Calendar/target/webapi/SYNO.Cal.Cal.so",
     "maxVersion": 5,
     "methods": {
@@ -127,8 +131,10 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
-            "grantable": true
+            "grantable": true,
+            "systemdSlice": ""
           }
         },
         {
@@ -142,25 +148,30 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
-            "grantable": true
+            "grantable": true,
+            "systemdSlice": ""
           }
         },
         {
           "create": {
+            "cgiProcReusable": true,
             "grantByUser": false,
-            "grantable": true
+            "grantable": true,
+            "systemdSlice": ""
           }
         },
         {
           "delete": {
+            "cgiProcReusable": true,
             "grantByUser": false,
-            "grantable": true
+            "grantable": true,
+            "systemdSlice": ""
           }
         },
         {
           "list": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -169,14 +180,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "get": {
-            "allowSharing": true,
             "allowUser": [
               "admin.domain",
               "admin.local",
@@ -185,13 +196,30 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "set": {
+            "cgiProcReusable": true,
+            "grantByUser": false,
+            "grantable": true,
+            "systemdSlice": ""
+          }
+        },
+        {
+          "create_public_sharing_link": {
+            "allowUser": [
+              "admin.domain",
+              "admin.local",
+              "admin.ldap",
+              "normal.local",
+              "normal.domain",
+              "normal.ldap"
+            ],
             "grantByUser": false,
             "grantable": true
           }
@@ -200,13 +228,14 @@
       "2": [
         {
           "create": {
+            "cgiProcReusable": true,
             "grantByUser": false,
-            "grantable": true
+            "grantable": true,
+            "systemdSlice": ""
           }
         },
         {
           "list": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -215,34 +244,40 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         }
       ],
       "5": [
         {
           "create": {
+            "cgiProcReusable": true,
             "grantByUser": false,
-            "grantable": true
+            "grantable": true,
+            "systemdSlice": ""
           }
         },
         {
           "set": {
+            "cgiProcReusable": true,
             "grantByUser": false,
-            "grantable": true
+            "grantable": true,
+            "systemdSlice": ""
           }
         },
         {
           "delete": {
+            "cgiProcReusable": true,
             "grantByUser": false,
-            "grantable": true
+            "grantable": true,
+            "systemdSlice": ""
           }
         },
         {
           "list": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -251,9 +286,10 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
@@ -267,9 +303,11 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "skipSharingAppCheck": true,
+            "systemdSlice": ""
           }
         }
       ]
@@ -277,11 +315,19 @@
     "minVersion": 1,
     "priority": 0,
     "priorityAdj": 0,
-    "runAs": "synocalendar"
+    "runAs": "synocalendar",
+    "socket": "",
+    "socketConnTimeout": 600
   },
   "SYNO.Cal.Chatbot": {
+    "allowUser": [
+      "admin.local",
+      "admin.domain",
+      "admin.ldap"
+    ],
     "appPriv": "SYNO.Cal.Application",
     "authLevel": 1,
+    "disableSocket": false,
     "lib": "/var/packages/Calendar/target/webapi/SYNO.Cal.Chatbot.so",
     "maxVersion": 1,
     "methods": {
@@ -289,7 +335,6 @@
         {
           "receive": {
             "allowDownload": true,
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -298,14 +343,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "send": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -314,14 +359,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "cancel": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -330,9 +375,10 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         }
       ]
@@ -340,7 +386,9 @@
     "minVersion": 1,
     "priority": 0,
     "priorityAdj": 0,
-    "runAs": "synocalendar"
+    "runAs": "synocalendar",
+    "socket": "",
+    "socketConnTimeout": 600
   },
   "SYNO.Cal.Contact": {
     "allowUser": [
@@ -353,6 +401,7 @@
     ],
     "appPriv": "SYNO.Cal.Application",
     "authLevel": 1,
+    "disableSocket": false,
     "lib": "/var/packages/Calendar/target/webapi/SYNO.Cal.Contact.so",
     "maxVersion": 1,
     "methods": {
@@ -368,9 +417,11 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "skipSharingAppCheck": true,
+            "systemdSlice": ""
           }
         },
         {
@@ -384,9 +435,11 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "skipSharingAppCheck": true,
+            "systemdSlice": ""
           }
         },
         {
@@ -396,8 +449,10 @@
               "admin.domain",
               "admin.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
-            "grantable": true
+            "grantable": true,
+            "systemdSlice": ""
           }
         },
         {
@@ -407,8 +462,10 @@
               "admin.domain",
               "admin.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
-            "grantable": true
+            "grantable": true,
+            "systemdSlice": ""
           }
         }
       ]
@@ -416,7 +473,9 @@
     "minVersion": 1,
     "priority": 0,
     "priorityAdj": 0,
-    "runAs": "synocalendar"
+    "runAs": "synocalendar",
+    "socket": "",
+    "socketConnTimeout": 600
   },
   "SYNO.Cal.Event": {
     "allowUser": [
@@ -429,13 +488,13 @@
     ],
     "appPriv": "SYNO.Cal.Application",
     "authLevel": 1,
+    "disableSocket": false,
     "lib": "/var/packages/Calendar/target/webapi/SYNO.Cal.Event.so",
-    "maxVersion": 5,
+    "maxVersion": 6,
     "methods": {
       "1": [
         {
           "create_by_ics": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -444,14 +503,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "search": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -460,14 +519,14 @@
               "normal.ldap",
               "normal.domain"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "list": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -476,14 +535,14 @@
               "normal.local",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "get": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -492,14 +551,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "set": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -508,14 +567,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "create": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -524,14 +583,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "create_simple": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -540,14 +599,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "delete": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -556,14 +615,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "reply": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -572,16 +631,16 @@
               "normal.ldap",
               "normal.domain"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         }
       ],
       "2": [
         {
           "set": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -590,14 +649,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "set_attach": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -606,14 +665,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "create": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -622,14 +681,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "list": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -638,14 +697,14 @@
               "normal.local",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "get": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -654,16 +713,16 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         }
       ],
       "3": [
         {
           "set": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -672,14 +731,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "set_attach": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -688,14 +747,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "create": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -704,14 +763,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "list": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -720,14 +779,14 @@
               "normal.local",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "get": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -736,16 +795,16 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         }
       ],
       "4": [
         {
           "list": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -754,14 +813,14 @@
               "normal.local",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "get": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -770,16 +829,16 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         }
       ],
       "5": [
         {
           "create": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -788,14 +847,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "set": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -804,14 +863,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "subevent_set": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -820,14 +879,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "invite_event_set": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -836,14 +895,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "invite_subevent_set": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -852,14 +911,160 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "delete": {
-            "allowSharing": true,
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap",
+              "normal.local",
+              "normal.domain",
+              "normal.ldap"
+            ],
+            "cgiProcReusable": true,
+            "grantByUser": false,
+            "grantable": true,
+            "systemdSlice": ""
+          }
+        },
+        {
+          "list": {
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap",
+              "normal.domain",
+              "normal.local",
+              "normal.ldap"
+            ],
+            "cgiProcReusable": true,
+            "grantByUser": false,
+            "grantable": true,
+            "systemdSlice": ""
+          }
+        },
+        {
+          "get": {
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap",
+              "normal.local",
+              "normal.domain",
+              "normal.ldap"
+            ],
+            "cgiProcReusable": true,
+            "grantByUser": false,
+            "grantable": true,
+            "systemdSlice": ""
+          }
+        },
+        {
+          "set_exdate": {
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap",
+              "normal.local",
+              "normal.domain",
+              "normal.ldap"
+            ],
+            "cgiProcReusable": true,
+            "grantByUser": false,
+            "grantable": true,
+            "systemdSlice": ""
+          }
+        },
+        {
+          "set_personal_property": {
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap",
+              "normal.local",
+              "normal.domain",
+              "normal.ldap"
+            ],
+            "cgiProcReusable": true,
+            "grantByUser": false,
+            "grantable": true,
+            "systemdSlice": ""
+          }
+        }
+      ],
+      "6": [
+        {
+          "create": {
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap",
+              "normal.local",
+              "normal.domain",
+              "normal.ldap"
+            ],
+            "cgiProcReusable": true,
+            "grantByUser": false,
+            "grantable": true,
+            "systemdSlice": ""
+          }
+        },
+        {
+          "create_from_ics": {
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap",
+              "normal.local",
+              "normal.domain",
+              "normal.ldap"
+            ],
+            "cgiProcReusable": true,
+            "grantByUser": false,
+            "grantable": true,
+            "systemdSlice": ""
+          }
+        },
+        {
+          "set": {
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap",
+              "normal.local",
+              "normal.domain",
+              "normal.ldap"
+            ],
+            "cgiProcReusable": true,
+            "grantByUser": false,
+            "grantable": true,
+            "systemdSlice": ""
+          }
+        },
+        {
+          "subevent_set": {
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap",
+              "normal.local",
+              "normal.domain",
+              "normal.ldap"
+            ],
+            "cgiProcReusable": true,
+            "grantByUser": false,
+            "grantable": true,
+            "systemdSlice": ""
+          }
+        },
+        {
+          "invite_event_set": {
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -869,8 +1074,67 @@
               "normal.ldap"
             ],
             "grantByUser": false,
+            "grantable": true
+          }
+        },
+        {
+          "invite_subevent_set": {
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap",
+              "normal.local",
+              "normal.domain",
+              "normal.ldap"
+            ],
+            "grantByUser": false,
+            "grantable": true
+          }
+        },
+        {
+          "list_color": {
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap",
+              "normal.local",
+              "normal.domain",
+              "normal.ldap"
+            ],
+            "grantByUser": false,
+            "grantable": true
+          }
+        },
+        {
+          "send_create_mail": {
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap",
+              "normal.local",
+              "normal.domain",
+              "normal.ldap"
+            ],
+            "cgiProcReusable": true,
+            "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
+          }
+        },
+        {
+          "delete": {
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap",
+              "normal.local",
+              "normal.domain",
+              "normal.ldap"
+            ],
+            "cgiProcReusable": true,
+            "grantByUser": false,
+            "grantable": true,
+            "systemdSlice": ""
           }
         },
         {
@@ -884,9 +1148,11 @@
               "normal.local",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "skipSharingAppCheck": true,
+            "systemdSlice": ""
           }
         },
         {
@@ -900,14 +1166,15 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "skipSharingAppCheck": true,
+            "systemdSlice": ""
           }
         },
         {
           "set_exdate": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -916,14 +1183,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "set_personal_property": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -932,9 +1199,10 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         }
       ]
@@ -942,18 +1210,20 @@
     "minVersion": 1,
     "priority": 0,
     "priorityAdj": 0,
-    "runAs": "synocalendar"
+    "runAs": "synocalendar",
+    "socket": "",
+    "socketConnTimeout": 600
   },
   "SYNO.Cal.InviteMail": {
     "appPriv": "SYNO.Cal.Application",
     "authLevel": 0,
+    "disableSocket": false,
     "lib": "/var/packages/Calendar/target/webapi/SYNO.Cal.InviteMail.so",
     "maxVersion": 1,
     "methods": {
       "1": [
         {
           "reply": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -962,9 +1232,10 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         }
       ]
@@ -972,53 +1243,21 @@
     "minVersion": 1,
     "priority": 0,
     "priorityAdj": 0,
-    "runAs": "synocalendar"
+    "runAs": "synocalendar",
+    "socket": "",
+    "socketConnTimeout": 600
   },
   "SYNO.Cal.InviteMailInit": {
     "allowUser": [],
     "appPriv": "SYNO.Cal.Application",
     "authLevel": 1,
+    "disableSocket": false,
     "lib": "/var/packages/Calendar/target/webapi/SYNO.Cal.InviteMailInit.so",
     "maxVersion": 5,
     "methods": {
-      "1": [
-        {
-          "token": {
-            "allowSharing": true,
-            "allowUser": [
-              "admin.local",
-              "admin.domain",
-              "admin.ldap",
-              "normal.local",
-              "normal.domain",
-              "normal.ldap"
-            ],
-            "grantByUser": false,
-            "grantable": true,
-            "skipSharingAppCheck": true
-          }
-        },
-        {
-          "tokens": {
-            "allowSharing": true,
-            "allowUser": [
-              "admin.local",
-              "admin.domain",
-              "admin.ldap",
-              "normal.local",
-              "normal.domain",
-              "normal.ldap"
-            ],
-            "grantByUser": false,
-            "grantable": true,
-            "skipSharingAppCheck": true
-          }
-        }
-      ],
       "5": [
         {
           "token": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1027,14 +1266,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "tokens": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1043,17 +1282,20 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         }
       ]
     },
-    "minVersion": 1,
+    "minVersion": 5,
     "priority": 0,
     "priorityAdj": 0,
-    "runAs": "synocalendar"
+    "runAs": "synocalendar",
+    "socket": "",
+    "socketConnTimeout": 600
   },
   "SYNO.Cal.Proxy": {
     "allowUser": [
@@ -1066,13 +1308,13 @@
     ],
     "appPriv": "SYNO.Cal.Application",
     "authLevel": 1,
+    "disableSocket": false,
     "lib": "/var/packages/Calendar/target/webapi/SYNO.Cal.Proxy.so",
-    "maxVersion": 1,
+    "maxVersion": 5,
     "methods": {
       "1": [
         {
           "cal_list": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1081,14 +1323,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "task_create": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1097,14 +1339,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "task_create_ics": {
-            "allowSharing": true,
             "allowUpload": true,
             "allowUser": [
               "admin.local",
@@ -1114,14 +1356,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "task_list": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1130,14 +1372,32 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "task_update": {
-            "allowSharing": true,
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap",
+              "normal.local",
+              "normal.domain",
+              "normal.ldap"
+            ],
+            "cgiProcReusable": true,
+            "grantByUser": false,
+            "grantable": true,
+            "systemdSlice": ""
+          }
+        }
+      ],
+      "5": [
+        {
+          "jitsi_list": {
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1147,8 +1407,50 @@
               "normal.ldap"
             ],
             "grantByUser": false,
+            "grantable": true
+          }
+        },
+        {
+          "jitsi": {
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap",
+              "normal.local",
+              "normal.domain",
+              "normal.ldap"
+            ],
+            "grantByUser": false,
+            "grantable": true
+          }
+        },
+        {
+          "set_config": {
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap"
+            ],
+            "cgiProcReusable": true,
+            "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
+          }
+        },
+        {
+          "get_config": {
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap",
+              "normal.local",
+              "normal.domain",
+              "normal.ldap"
+            ],
+            "cgiProcReusable": true,
+            "grantByUser": false,
+            "grantable": true,
+            "systemdSlice": ""
           }
         }
       ]
@@ -1156,18 +1458,25 @@
     "minVersion": 1,
     "priority": 0,
     "priorityAdj": 0,
-    "runAs": "synocalendar"
+    "runAs": "synocalendar",
+    "socket": "",
+    "socketConnTimeout": 600
   },
   "SYNO.Cal.SendMail": {
+    "allowUser": [
+      "admin.local",
+      "admin.domain",
+      "admin.ldap"
+    ],
     "appPriv": "SYNO.Cal.Application",
     "authLevel": 1,
+    "disableSocket": false,
     "lib": "/var/packages/Calendar/target/webapi/SYNO.Cal.SendMail.so",
     "maxVersion": 1,
     "methods": {
       "1": [
         {
           "send_cancel": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1176,9 +1485,10 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         }
       ]
@@ -1186,7 +1496,9 @@
     "minVersion": 1,
     "priority": 0,
     "priorityAdj": 0,
-    "runAs": "synocalendar"
+    "runAs": "synocalendar",
+    "socket": "",
+    "socketConnTimeout": 600
   },
   "SYNO.Cal.Setting": {
     "allowUser": [
@@ -1199,6 +1511,7 @@
     ],
     "appPriv": "SYNO.Cal.Application",
     "authLevel": 1,
+    "disableSocket": false,
     "lib": "/var/packages/Calendar/target/webapi/SYNO.Cal.Setting.so",
     "maxVersion": 5,
     "methods": {
@@ -1208,8 +1521,10 @@
             "allowUser": [
               "admin.local"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
-            "grantable": true
+            "grantable": true,
+            "systemdSlice": ""
           }
         },
         {
@@ -1222,13 +1537,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
-            "grantable": true
+            "grantable": true,
+            "systemdSlice": ""
           }
         },
         {
           "get": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1237,9 +1553,10 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         }
       ],
@@ -1249,8 +1566,10 @@
             "allowUser": [
               "admin.local"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
-            "grantable": true
+            "grantable": true,
+            "systemdSlice": ""
           }
         },
         {
@@ -1263,13 +1582,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
-            "grantable": true
+            "grantable": true,
+            "systemdSlice": ""
           }
         },
         {
           "get": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1278,9 +1598,10 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         }
       ],
@@ -1290,8 +1611,10 @@
             "allowUser": [
               "admin.local"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
-            "grantable": true
+            "grantable": true,
+            "systemdSlice": ""
           }
         },
         {
@@ -1304,8 +1627,10 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
-            "grantable": true
+            "grantable": true,
+            "systemdSlice": ""
           }
         },
         {
@@ -1319,9 +1644,11 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "skipSharingAppCheck": true,
+            "systemdSlice": ""
           }
         }
       ]
@@ -1329,7 +1656,9 @@
     "minVersion": 1,
     "priority": 0,
     "priorityAdj": 0,
-    "runAs": "synocalendar"
+    "runAs": "synocalendar",
+    "socket": "",
+    "socketConnTimeout": 600
   },
   "SYNO.Cal.Share.Priv": {
     "allowUser": [
@@ -1342,6 +1671,7 @@
     ],
     "appPriv": "SYNO.Cal.Application",
     "authLevel": 1,
+    "disableSocket": false,
     "lib": "/var/packages/Calendar/target/webapi/SYNO.Cal.Share.Priv.so",
     "maxVersion": 1,
     "methods": {
@@ -1356,8 +1686,10 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
-            "grantable": true
+            "grantable": true,
+            "systemdSlice": ""
           }
         }
       ]
@@ -1365,7 +1697,9 @@
     "minVersion": 1,
     "priority": 0,
     "priorityAdj": 0,
-    "runAs": "synocalendar"
+    "runAs": "synocalendar",
+    "socket": "",
+    "socketConnTimeout": 600
   },
   "SYNO.Cal.Sharing": {
     "allowUser": [
@@ -1378,6 +1712,7 @@
     ],
     "appPriv": "SYNO.Cal.Application",
     "authLevel": 1,
+    "disableSocket": false,
     "lib": "/var/packages/Calendar/target/webapi/SYNO.Cal.Sharing.so",
     "maxVersion": 1,
     "methods": {
@@ -1392,8 +1727,10 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
-            "grantable": true
+            "grantable": true,
+            "systemdSlice": ""
           }
         },
         {
@@ -1406,8 +1743,10 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
-            "grantable": true
+            "grantable": true,
+            "systemdSlice": ""
           }
         }
       ]
@@ -1415,7 +1754,9 @@
     "minVersion": 1,
     "priority": 0,
     "priorityAdj": 0,
-    "runAs": "synocalendar"
+    "runAs": "synocalendar",
+    "socket": "",
+    "socketConnTimeout": 600
   },
   "SYNO.Cal.SyncUser": {
     "allowUser": [
@@ -1428,13 +1769,13 @@
     ],
     "appPriv": "SYNO.Cal.Application",
     "authLevel": 1,
+    "disableSocket": false,
     "lib": "/var/packages/Calendar/target/webapi/SYNO.Cal.SyncUser.so",
     "maxVersion": 1,
     "methods": {
       "1": [
         {
           "sync": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1443,27 +1784,43 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
+          }
+        },
+        {
+          "whoami": {
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap",
+              "normal.local",
+              "normal.domain",
+              "normal.ldap"
+            ],
+            "cgiProcReusable": true,
+            "grantByUser": false,
+            "grantable": true,
+            "systemdSlice": ""
           }
         },
         {
           "convert_fake_email": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
               "admin.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "check_convert_fake_email_status": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1472,14 +1829,14 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "has_converted_fake_email": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1488,9 +1845,10 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         }
       ]
@@ -1498,7 +1856,9 @@
     "minVersion": 1,
     "priority": 0,
     "priorityAdj": 0,
-    "runAs": "synocalendar"
+    "runAs": "synocalendar",
+    "socket": "",
+    "socketConnTimeout": 600
   },
   "SYNO.Cal.Timezone": {
     "allowUser": [
@@ -1511,6 +1871,7 @@
     ],
     "appPriv": "SYNO.Cal.Application",
     "authLevel": 1,
+    "disableSocket": false,
     "lib": "/var/packages/Calendar/target/webapi/SYNO.Cal.Timezone.so",
     "maxVersion": 5,
     "methods": {
@@ -1518,7 +1879,6 @@
         {
           "list": {
             "allowDownload": true,
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1527,9 +1887,10 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         }
       ],
@@ -1537,7 +1898,6 @@
         {
           "list": {
             "allowDownload": true,
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1546,9 +1906,10 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         }
       ],
@@ -1565,9 +1926,11 @@
               "normal.domain",
               "normal.ldap"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "skipSharingAppCheck": true,
+            "systemdSlice": ""
           }
         }
       ]
@@ -1575,7 +1938,9 @@
     "minVersion": 1,
     "priority": 0,
     "priorityAdj": 0,
-    "runAs": "synocalendar"
+    "runAs": "synocalendar",
+    "socket": "",
+    "socketConnTimeout": 600
   },
   "SYNO.Cal.Todo": {
     "allowUser": [
@@ -1588,13 +1953,13 @@
     ],
     "appPriv": "SYNO.Cal.Application",
     "authLevel": 1,
+    "disableSocket": false,
     "lib": "/var/packages/Calendar/target/webapi/SYNO.Cal.Todo.so",
-    "maxVersion": 5,
+    "maxVersion": 6,
     "methods": {
       "1": [
         {
           "search": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1603,14 +1968,14 @@
               "normal.ldap",
               "normal.domain"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "list": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1619,14 +1984,14 @@
               "normal.ldap",
               "normal.domain"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "get": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1635,14 +2000,14 @@
               "normal.ldap",
               "normal.domain"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "set": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1651,14 +2016,14 @@
               "normal.ldap",
               "normal.domain"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "create": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1667,14 +2032,14 @@
               "normal.ldap",
               "normal.domain"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "delete": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1683,14 +2048,14 @@
               "normal.ldap",
               "normal.domain"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "set_order": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1699,14 +2064,14 @@
               "normal.ldap",
               "normal.domain"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "list_count": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1715,14 +2080,14 @@
               "normal.ldap",
               "normal.domain"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "count_todo": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1731,14 +2096,14 @@
               "normal.ldap",
               "normal.domain"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "clean_complete": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1747,16 +2112,16 @@
               "normal.ldap",
               "normal.domain"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         }
       ],
       "5": [
         {
           "list": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1765,14 +2130,14 @@
               "normal.ldap",
               "normal.domain"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "get": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1781,14 +2146,14 @@
               "normal.ldap",
               "normal.domain"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "set": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1797,14 +2162,14 @@
               "normal.ldap",
               "normal.domain"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "create": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1813,14 +2178,14 @@
               "normal.ldap",
               "normal.domain"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "delete": {
-            "allowSharing": true,
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1829,14 +2194,32 @@
               "normal.ldap",
               "normal.domain"
             ],
+            "cgiProcReusable": true,
             "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
           }
         },
         {
           "count_todo": {
-            "allowSharing": true,
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap",
+              "normal.local",
+              "normal.ldap",
+              "normal.domain"
+            ],
+            "cgiProcReusable": true,
+            "grantByUser": false,
+            "grantable": true,
+            "systemdSlice": ""
+          }
+        }
+      ],
+      "6": [
+        {
+          "list": {
             "allowUser": [
               "admin.local",
               "admin.domain",
@@ -1846,8 +2229,87 @@
               "normal.domain"
             ],
             "grantByUser": false,
+            "grantable": true
+          }
+        },
+        {
+          "get": {
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap",
+              "normal.local",
+              "normal.ldap",
+              "normal.domain"
+            ],
+            "cgiProcReusable": true,
+            "grantByUser": false,
             "grantable": true,
-            "skipSharingAppCheck": true
+            "systemdSlice": ""
+          }
+        },
+        {
+          "set": {
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap",
+              "normal.local",
+              "normal.ldap",
+              "normal.domain"
+            ],
+            "cgiProcReusable": true,
+            "grantByUser": false,
+            "grantable": true,
+            "systemdSlice": ""
+          }
+        },
+        {
+          "create": {
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap",
+              "normal.local",
+              "normal.ldap",
+              "normal.domain"
+            ],
+            "cgiProcReusable": true,
+            "grantByUser": false,
+            "grantable": true,
+            "systemdSlice": ""
+          }
+        },
+        {
+          "delete": {
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap",
+              "normal.local",
+              "normal.ldap",
+              "normal.domain"
+            ],
+            "cgiProcReusable": true,
+            "grantByUser": false,
+            "grantable": true,
+            "systemdSlice": ""
+          }
+        },
+        {
+          "count_todo": {
+            "allowUser": [
+              "admin.local",
+              "admin.domain",
+              "admin.ldap",
+              "normal.local",
+              "normal.ldap",
+              "normal.domain"
+            ],
+            "cgiProcReusable": true,
+            "grantByUser": false,
+            "grantable": true,
+            "systemdSlice": ""
           }
         }
       ]
@@ -1855,7 +2317,9 @@
     "minVersion": 1,
     "priority": 0,
     "priorityAdj": 0,
-    "runAs": "synocalendar"
+    "runAs": "synocalendar",
+    "socket": "",
+    "socketConnTimeout": 600
   },
   "SYNO.Cal.UserAction": {
     "allowUser": [
@@ -1868,14 +2332,27 @@
     ],
     "appPriv": "SYNO.Cal.Application",
     "authLevel": 1,
+    "disableSocket": false,
     "lib": "/var/packages/Calendar/target/webapi/SYNO.Cal.UserAction.so",
-    "maxVersion": 1,
+    "maxVersion": 2,
     "methods": {
       "1": [
         {
           "set": {
+            "cgiProcReusable": true,
             "grantByUser": false,
-            "grantable": true
+            "grantable": true,
+            "systemdSlice": ""
+          }
+        }
+      ],
+      "2": [
+        {
+          "set": {
+            "cgiProcReusable": true,
+            "grantByUser": false,
+            "grantable": true,
+            "systemdSlice": ""
           }
         }
       ]
@@ -1883,6 +2360,8 @@
     "minVersion": 1,
     "priority": 0,
     "priorityAdj": 0,
-    "runAs": "synocalendar"
+    "runAs": "synocalendar",
+    "socket": "",
+    "socketConnTimeout": 600
   }
 }

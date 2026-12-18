@@ -436,10 +436,13 @@ class spoke two dialects. Nothing recorded why the old versions were chosen.
 1–6): v5 `list` narrows by `start`/`end` and answers `{list: [...]}` with recurring events
 expanded into occurrences, v5 `get` works by `evt_id`, and v4 `get` failed with 121. v3 `list`
 still answers, so a caller who needs it names the version at the call site. `set` moved with
-them on the strength of `create` already being v5; it is a write, so the suite cannot check it.
+them on the strength of `create` already being v5; it is a write, so the suite cannot check it,
+and it was checked by hand on a test calendar instead.
 **Not v6:** v6 only adds two optional keys (`invite_mail_info`, `notify_suppress`), and Calendar
-3.0 installs without v6 exist — the dump in this repository is one. `search`/`reply` exist only
-in v1 and `set_attach` only in v2–v3, so those stay where they are.
+3.0 installs without v6 exist — the dump this repository carried until December 2026 came from
+one. The current dump, from the NAS the integration suite runs against, advertises v6, so
+codegen reports Event (and Todo) pins as drift; that is expected. `search`/`reply` exist only in
+v1 and `set_attach` only in v2–v3, so those stay where they are.
 
 What `discover()` does and does not do: it always returns the fetched `ApiRegistry`, but it only
 *applies* anything when the connection is the shipped `Http\Connection` — the merge sits behind

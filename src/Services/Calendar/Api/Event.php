@@ -16,7 +16,8 @@ use Sejongtf\Synology\Api;
  * (CONTRIBUTING.md › Registry dumps).
  *
  * v6 으로 올리지 않는다. v6 은 v5 에 선택 키 둘(`invite_mail_info`, `notify_suppress`)을 더한
- * 것뿐이고, v6 이 없는 Calendar 3.0 설치본도 있다(저장소의 레지스트리 덤프가 그렇다).
+ * 것뿐이고, v6 이 없는 Calendar 3.0 설치본도 있다(2026년 12월 전까지 저장소에 있던 레지스트리
+ * 덤프가 그랬다).
  *
  * `search`·`reply` 는 v1 에만 있고, `set_attach` 는 v2·v3 에만 있다.
  *
